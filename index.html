@@ -1322,6 +1322,8 @@ $('bsbgm').onclick=()=>{SND.bgm=!SND.bgm;sndApply();};
 $('bssfx').onclick=()=>{SND.sfx=!SND.sfx;sndApply();};
 $('svol').oninput=e=>{SND.vol=+e.target.value;sndApply();};
 ['pointerdown','keydown'].forEach(ev=>$('sndp').addEventListener(ev,e=>e.stopPropagation()));
+function bgmKick(){if(!bgm.cur){if(!$('title').classList.contains('hide'))bgm.play('title');return;}const a=bgm.el[bgm.cur];if(a&&a.paused)a.play().catch(()=>{});}
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,bgmKick,{capture:true,passive:true}));
 sndUI();
 
 function hud(){$('hloc').textContent=S.day+' · '+MAPS[S.map].name+(MP?' · 방 '+CODE+' · '+nPlayers()+'명':'');$('hap').textContent='행동력 '+S.ap;}
